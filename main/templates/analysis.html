@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Analysis</title>
+    <style>
+        /* copy your navbar & card styles from admin_user_details.html */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0; padding: 0;
+            background-color: #f4f4f4;
+        }
+        nav {
+            background-color: #333;
+            padding: 20px 50px;
+            position: fixed; top: 0; width: 100%;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .nav-container .title { color: white; font-size: 24px; }
+        .nav-container a {
+            color: white; text-decoration: none;
+            padding: 8px 16px; border-radius: 4px;
+            transition: background-color .3s;
+        }
+        .nav-container a:hover { background-color: #575757; }
+
+        .container {
+            padding-top: 100px; /* space for fixed nav */
+            display: flex; justify-content: center;
+        }
+        .card {
+            background: white; padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 90%; max-width: 900px;
+        }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        .notebook-content {
+            /* allow notebook HTML to scroll if it’s wide */
+            overflow-x: auto;
+        }
+        .actions {
+            text-align: center; margin-top: 20px;
+        }
+        .actions a {
+            color: #333; text-decoration: none;
+            margin: 0 8px; font-weight: bold;
+        }
+        .actions a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="title">Defect Detection Admin</div>
+            <div>
+                <a href="{% url 'admin_user_details' %}">Users</a>
+                <!-- <a href="{% url 'admin_prediction_details' %}">Predictions</a> -->
+                <a href="{% url 'analysis' %}">Analysis</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Analysis Notebook</h2>
+            <div class="notebook-content">
+                {{ notebook_html|safe }}
+            </div>
+            <div class="actions">
+                <a href="{% url 'admin_user_details' %}">Back to Dashboard</a> |
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

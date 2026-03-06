@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Prediction Details</title>
+</head>
+<body>
+    <h2>Prediction Records</h2>
+    <table border="1">
+        <tr>
+            <th>User</th>
+            <th>Result</th>
+            <th>Time</th>
+        </tr>
+        {% for p in predictions %}
+        <tr>
+            <td>{{ p.user.username }}</td>
+            <td>{{ p.prediction_result }}</td>
+            <td>{{ p.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{% url 'admin_user_details' %}">Back to User Details</a> |
+    <a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>

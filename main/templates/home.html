@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction App</title>
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Navbar styling */
+        nav {
+            background-color: #333;
+            padding: 40px 50px; /* Adjusted padding */
+        }
+
+        nav a {
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            background-color: #575757;
+            border-radius: 5px;
+        }
+
+        /* Header styling */
+        h1 {
+            color: #333;
+            text-align: center; /* Center align the heading */
+            margin-top: 20px;
+        }
+
+        /* Main content styling */
+        .container {
+            margin: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-container .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: white; /* Changed color to white */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <div class="title">Prediction App</div>
+            <div>
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'login' %}">User Login</a>
+                <a href="{% url 'admin_login' %}">Admin</a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>Welcome to the Prediction App</h1>
+        <p>Choose your action from the navigation bar above:</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - User Details</title>
+    <style>
+        /* Base reset & body */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        /* Navbar */
+        nav {
+            background-color: #333;
+            padding: 20px 50px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-container .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        .nav-container a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-left: 10px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+        .nav-container a:hover {
+            background-color: #575757;
+        }
+        /* Main container to push content below nav */
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 100px; /* same height as nav + some spacing */
+        }
+        /* “Card” around the table */
+        .table-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 800px;
+            overflow-x: auto;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #f9f9f9;
+        }
+        /* Bottom action links */
+        .actions {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .actions a {
+            color: #333;
+            text-decoration: none;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+        .actions a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <div class="title">Defect Detection Admin</div>
+            <div>
+                <a href="{% url 'admin_user_details' %}">Users</a>
+                <!-- <a href="{% url 'admin_prediction_details' %}">Predictions</a> -->
+                <a href="{% url 'analysis' %}">Analysis</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Centered Table “Card” -->
+    <div class="container">
+        <div class="table-container">
+            <h2>Registered Users</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.user.username }}</td>
+                        <td>{{ user.user.email }}</td>
+                        <td>{{ user.phone_number }}</td>
+                        <td>{{ user.location }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No users found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="actions">
+                <!-- <a href="{% url 'admin_prediction_details' %}">View Prediction Details</a> | -->
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
